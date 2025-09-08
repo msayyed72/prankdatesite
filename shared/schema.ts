@@ -40,3 +40,27 @@ export const roastResponseSchema = z.object({
 
 export type QuizResponse = z.infer<typeof quizResponseSchema>;
 export type RoastResponse = z.infer<typeof roastResponseSchema>;
+
+// User schema for storage
+export const userSchema = z.object({
+  id: z.string(),
+  username: z.string(),
+});
+
+export const insertUserSchema = userSchema.omit({ id: true });
+
+export type User = z.infer<typeof userSchema>;
+export type InsertUser = z.infer<typeof insertUserSchema>;
+
+// Quiz Submission storage schema  
+export const quizSubmissionSchema = z.object({
+  id: z.string(),
+  quizResponse: quizResponseSchema,
+  roastResponse: roastResponseSchema,
+  submittedAt: z.string(),
+});
+
+export const insertQuizSubmissionSchema = quizSubmissionSchema.omit({ id: true });
+
+export type QuizSubmission = z.infer<typeof quizSubmissionSchema>;
+export type InsertQuizSubmission = z.infer<typeof insertQuizSubmissionSchema>;

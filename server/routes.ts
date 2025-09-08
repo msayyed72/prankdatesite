@@ -1,6 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { quizResponseSchema, type QuizResponse, type RoastResponse } from "@shared/schema";
+import { storage } from "./storage";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   
@@ -21,9 +22,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
         scores
       };
       
+      // Save to storage
+      await storage.createQuizSubmission({
+        quizResponse: validatedData,
+        roastResponse: response,
+        submittedAt: new Date().toISOString()
+      });
+      
       res.json(response);
     } catch (error) {
+      console.error('Error generating roast:', error);
       res.status(400).json({ message: "Invalid quiz data" });
+    }
+  });
+
+  // Admin endpoint to view all submissions
+  app.get("/api/admin/submissions", async (req, res) => {
+    try {
+      const submissions = await storage.getQuizSubmissions();
+      res.json(submissions);
+    } catch (error) {
+      console.error('Error fetching submissions:', error);
+      res.status(500).json({ message: "Error fetching submissions" });
     }
   });
 
