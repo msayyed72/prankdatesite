@@ -18,11 +18,11 @@ export default function LandingPage() {
               <Heart className="text-white text-3xl h-8 w-8" />
             </div>
             <h1 className="text-4xl md:text-5xl font-bold gradient-text mb-4">
-              Welcome to Cupid's Arrow ❤️
+              Cupid's Arrow
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed">
-              India ka pehla AI-powered compatibility quiz – built to understand{" "}
-              <strong className="text-primary">YOU</strong> before matching.
+              India's first AI-powered compatibility assessment platform.{" "}
+              <strong className="text-primary">Advanced psychometric analysis</strong> designed to understand your personality before meaningful connections.
             </p>
           </div>
 
@@ -30,15 +30,15 @@ export default function LandingPage() {
           <div className="grid md:grid-cols-3 gap-6 mb-8 text-sm">
             <div className="flex flex-col items-center p-4">
               <Brain className="text-primary text-2xl mb-3 h-8 w-8" />
-              <span className="font-medium text-foreground">AI-Powered Analysis</span>
+              <span className="font-medium text-foreground">Advanced AI Analysis</span>
             </div>
             <div className="flex flex-col items-center p-4">
               <Shield className="text-primary text-2xl mb-3 h-8 w-8" />
-              <span className="font-medium text-foreground">100% Anonymous</span>
+              <span className="font-medium text-foreground">Completely Confidential</span>
             </div>
             <div className="flex flex-col items-center p-4">
               <Clock className="text-primary text-2xl mb-3 h-8 w-8" />
-              <span className="font-medium text-foreground">2-Min Quick Test</span>
+              <span className="font-medium text-foreground">Quick & Comprehensive</span>
             </div>
           </div>
 
@@ -48,7 +48,7 @@ export default function LandingPage() {
             data-testid="button-start-quiz"
             className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-primary to-pink-500 text-primary-foreground font-semibold rounded-xl hover:shadow-lg hover:scale-105 transition-all duration-200 text-lg"
           >
-            Begin Compatibility Test 🚀
+            Start Compatibility Assessment
             <ArrowRight className="ml-2 h-5 w-5" />
           </button>
 

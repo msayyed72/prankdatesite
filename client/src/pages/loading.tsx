@@ -6,15 +6,15 @@ import { apiRequest } from "@/lib/queryClient";
 import type { QuizResponse, RoastResponse } from "@shared/schema";
 
 const loadingTexts = [
-  "Analyzing your personality with AI…",
-  "Processing compatibility factors…",
-  "Finalizing results…"
+  "Analyzing your personality profile with advanced AI algorithms…",
+  "Processing compatibility factors and behavioral patterns…",
+  "Generating comprehensive compatibility assessment…"
 ];
 
 const steps = [
-  "Personality analysis complete",
-  "Compatibility factors processed", 
-  "Results finalized"
+  "Personality profile analysis completed",
+  "Compatibility factors and patterns processed", 
+  "Comprehensive assessment generated"
 ];
 
 export default function LoadingPage() {
@@ -79,7 +79,7 @@ export default function LoadingPage() {
               <Brain className="text-white h-8 w-8" />
             </div>
             <h2 className="text-3xl font-bold gradient-text mb-6">
-              Processing Your Compatibility
+              Processing Your Compatibility Assessment
             </h2>
 
             {/* Loading Animation */}
