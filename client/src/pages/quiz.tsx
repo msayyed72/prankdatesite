@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { Progress } from "@/components/ui/progress";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, User, MapPin, Calendar, Heart } from "lucide-react";
 import type { QuizResponse } from "@shared/schema";
 
 type QuestionKey = keyof QuizResponse;
@@ -9,64 +9,113 @@ type QuestionKey = keyof QuizResponse;
 interface Question {
   id: QuestionKey;
   text: string;
-  options: readonly string[];
+  options?: readonly string[];
+  type: 'text' | 'number' | 'select';
+  placeholder?: string;
+  icon?: any;
 }
 
 const questions: Question[] = [
+  // Personal Information Section
   {
-    id: 'gender',
-    text: 'Aap apne gender select kijiye.',
-    options: ['Male', 'Female', 'Other']
+    id: 'full_name',
+    text: 'What is your full name?',
+    type: 'text',
+    placeholder: 'Enter your full name',
+    icon: User
   },
   {
     id: 'age',
-    text: 'Aapki age kya hai?',
-    options: ['Under 18', '18-25', '26-30', '31-35', '36+']
+    text: 'What is your age?',
+    type: 'number',
+    placeholder: 'Enter your age',
+    icon: Calendar
   },
   {
-    id: 'first_date',
-    text: 'Tumhara ideal first date kya hai?',
-    options: ['Coffee & Deep Conversation', 'Movie & Dinner', 'Adventure Activity', 'Home Cooking Together', 'Just Netflix & Chill']
+    id: 'gender',
+    text: 'Please select your gender.',
+    type: 'select',
+    options: ['Male', 'Female', 'Other'],
+    icon: User
   },
   {
-    id: 'love_language',
-    text: 'Tumhara love language kya hai?',
-    options: ['Words of Affirmation', 'Acts of Service', 'Receiving Gifts', 'Quality Time', 'Physical Touch']
+    id: 'city',
+    text: 'Which city do you live in?',
+    type: 'text',
+    placeholder: 'Enter your city',
+    icon: MapPin
   },
   {
-    id: 'deal_breaker',
-    text: 'Sabse bada deal-breaker kya hai?',
-    options: ['Bad Hygiene', 'Constant Phone Usage', 'Rude to Service Staff', 'No Sense of Humor', 'Different Life Goals']
+    id: 'state',
+    text: 'Which state are you from?',
+    type: 'text',
+    placeholder: 'Enter your state',
+    icon: MapPin
   },
   {
     id: 'relationship_status',
-    text: 'Aapka relationship status kya hai?',
-    options: ['Single', 'In a relationship', 'Married']
+    text: 'What is your current relationship status?',
+    type: 'select',
+    options: ['Single', 'In a relationship', 'Married'],
+    icon: Heart
+  },
+  
+  // Compatibility Questions Section
+  {
+    id: 'first_date',
+    text: 'What would be your ideal first date?',
+    type: 'select',
+    options: ['Coffee & Deep Conversation', 'Movie & Dinner', 'Adventure Activity', 'Home Cooking Together', 'Just Netflix & Chill'],
+    icon: Heart
+  },
+  {
+    id: 'love_language',
+    text: 'What is your primary love language?',
+    type: 'select',
+    options: ['Words of Affirmation', 'Acts of Service', 'Receiving Gifts', 'Quality Time', 'Physical Touch'],
+    icon: Heart
+  },
+  {
+    id: 'deal_breaker',
+    text: 'What would be your biggest deal-breaker?',
+    type: 'select',
+    options: ['Bad Hygiene', 'Constant Phone Usage', 'Rude to Service Staff', 'No Sense of Humor', 'Different Life Goals'],
+    icon: Heart
   }
 ];
 
 export default function QuizPage() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Partial<QuizResponse>>({});
-  const [selectedOption, setSelectedOption] = useState<string>("");
+  const [currentValue, setCurrentValue] = useState<string | number>("");
   const [, setLocation] = useLocation();
 
   const question = questions[currentQuestion];
   const progress = ((currentQuestion + 1) / questions.length) * 100;
+  const IconComponent = question.icon;
 
-  const selectOption = (option: string) => {
-    setSelectedOption(option);
-    setAnswers(prev => ({ ...prev, [question.id]: option }));
+  const updateAnswer = (value: string | number) => {
+    setCurrentValue(value);
+    if (question.type === 'number') {
+      setAnswers(prev => ({ ...prev, [question.id]: Number(value) }));
+    } else {
+      setAnswers(prev => ({ ...prev, [question.id]: value }));
+    }
   };
 
   const nextQuestion = () => {
     if (currentQuestion < questions.length - 1) {
       setCurrentQuestion(prev => prev + 1);
       const nextQuestionId = questions[currentQuestion + 1].id;
-      setSelectedOption(answers[nextQuestionId] || "");
+      const nextValue = answers[nextQuestionId];
+      setCurrentValue(nextValue || "");
     } else {
-      // Store answers in sessionStorage and navigate to loading
-      sessionStorage.setItem('quizAnswers', JSON.stringify(answers));
+      // Add timestamp and store answers in sessionStorage
+      const finalAnswers = {
+        ...answers,
+        timestamp: new Date().toISOString()
+      };
+      sessionStorage.setItem('quizAnswers', JSON.stringify(finalAnswers));
       setLocation("/loading");
     }
   };
@@ -75,8 +124,17 @@ export default function QuizPage() {
     if (currentQuestion > 0) {
       setCurrentQuestion(prev => prev - 1);
       const prevQuestionId = questions[currentQuestion - 1].id;
-      setSelectedOption(answers[prevQuestionId] || "");
+      const prevValue = answers[prevQuestionId];
+      setCurrentValue(prevValue || "");
     }
+  };
+
+  const isCurrentQuestionAnswered = () => {
+    const answer = answers[question.id];
+    if (question.type === 'number') {
+      return typeof answer === 'number' && answer > 0;
+    }
+    return typeof answer === 'string' && answer.trim().length > 0;
   };
 
   return (
@@ -95,33 +153,64 @@ export default function QuizPage() {
 
         {/* Quiz Card */}
         <div className="quiz-card rounded-2xl shadow-2xl p-8 md:p-10 slide-up">
-          <h2 data-testid="text-question" className="text-2xl md:text-3xl font-bold text-foreground mb-8 text-center">
-            {question.text}
-          </h2>
+          <div className="flex items-center justify-center mb-6">
+            <IconComponent className="text-primary mr-3 h-8 w-8" />
+            <h2 data-testid="text-question" className="text-2xl md:text-3xl font-bold text-foreground text-center">
+              {question.text}
+            </h2>
+          </div>
 
-          {/* Question Options */}
-          <div className="space-y-4 mb-8">
-            {question.options.map((option, index) => (
-              <button
-                key={option}
-                data-testid={`button-option-${index}`}
-                onClick={() => selectOption(option)}
-                className={`option-button w-full p-4 text-left rounded-xl hover:shadow-md transition-all ${
-                  selectedOption === option ? 'selected' : ''
-                }`}
-              >
-                <div className="flex items-center">
-                  <div className="w-6 h-6 border-2 border-current rounded-full mr-4 flex items-center justify-center">
-                    <div 
-                      className={`w-2 h-2 bg-current rounded-full transition-opacity ${
-                        selectedOption === option ? 'opacity-100' : 'opacity-0'
-                      }`}
-                    />
-                  </div>
-                  {option}
-                </div>
-              </button>
-            ))}
+          {/* Question Input Area */}
+          <div className="mb-8">
+            {question.type === 'text' && (
+              <input
+                type="text"
+                value={currentValue}
+                onChange={(e) => updateAnswer(e.target.value)}
+                placeholder={question.placeholder}
+                data-testid="input-text"
+                className="w-full p-4 border-2 border-border rounded-xl focus:border-primary focus:outline-none transition-colors text-lg"
+              />
+            )}
+
+            {question.type === 'number' && (
+              <input
+                type="number"
+                value={currentValue}
+                onChange={(e) => updateAnswer(e.target.value)}
+                placeholder={question.placeholder}
+                min="13"
+                max="99"
+                data-testid="input-number"
+                className="w-full p-4 border-2 border-border rounded-xl focus:border-primary focus:outline-none transition-colors text-lg"
+              />
+            )}
+
+            {question.type === 'select' && (
+              <div className="space-y-4">
+                {question.options?.map((option, index) => (
+                  <button
+                    key={option}
+                    data-testid={`button-option-${index}`}
+                    onClick={() => updateAnswer(option)}
+                    className={`option-button w-full p-4 text-left rounded-xl hover:shadow-md transition-all ${
+                      currentValue === option ? 'selected' : ''
+                    }`}
+                  >
+                    <div className="flex items-center">
+                      <div className="w-6 h-6 border-2 border-current rounded-full mr-4 flex items-center justify-center">
+                        <div 
+                          className={`w-2 h-2 bg-current rounded-full transition-opacity ${
+                            currentValue === option ? 'opacity-100' : 'opacity-0'
+                          }`}
+                        />
+                      </div>
+                      {option}
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Navigation Buttons */}
@@ -139,10 +228,10 @@ export default function QuizPage() {
             <button
               data-testid="button-next"
               onClick={nextQuestion}
-              disabled={!selectedOption}
+              disabled={!isCurrentQuestionAnswered()}
               className="ml-auto px-8 py-3 bg-primary text-primary-foreground font-semibold rounded-xl hover:bg-primary/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Next pe click karo
+              {currentQuestion === questions.length - 1 ? 'Complete Assessment' : 'Continue'}
               <ArrowRight className="ml-2 h-4 w-4 inline" />
             </button>
           </div>
