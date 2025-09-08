@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
-import { Flame, RotateCcw, Share } from "lucide-react";
+import { Flame, RotateCcw, Share, User, MapPin, Calendar, Heart } from "lucide-react";
 import type { RoastResponse } from "@shared/schema";
 
 export default function ResultsPage() {
@@ -64,11 +64,93 @@ export default function ResultsPage() {
               Your Compatibility Report 🔥
             </h2>
 
-            {/* Roast Content */}
-            <div className="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-lg text-left mb-8">
-              <p data-testid="text-roast" className="text-lg text-red-800 font-medium leading-relaxed">
-                {results.roast}
-              </p>
+            {/* Personal Information Roasts */}
+            <div className="mb-8">
+              <h3 className="text-xl font-bold text-red-700 mb-4 flex items-center">
+                <User className="mr-2 h-5 w-5" />
+                Personal Profile Analysis
+              </h3>
+              
+              <div className="space-y-4">
+                <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg">
+                  <div className="flex items-center mb-2">
+                    <User className="mr-2 h-4 w-4 text-red-600" />
+                    <span className="font-semibold text-red-700">Name Assessment:</span>
+                  </div>
+                  <p data-testid="roast-name" className="text-red-800">{results.personalRoasts.name}</p>
+                </div>
+                
+                <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg">
+                  <div className="flex items-center mb-2">
+                    <MapPin className="mr-2 h-4 w-4 text-red-600" />
+                    <span className="font-semibold text-red-700">Location Analysis:</span>
+                  </div>
+                  <p data-testid="roast-location" className="text-red-800">{results.personalRoasts.location}</p>
+                </div>
+                
+                <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg">
+                  <div className="flex items-center mb-2">
+                    <Calendar className="mr-2 h-4 w-4 text-red-600" />
+                    <span className="font-semibold text-red-700">Age Assessment:</span>
+                  </div>
+                  <p data-testid="roast-age" className="text-red-800">{results.personalRoasts.age}</p>
+                </div>
+                
+                <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg">
+                  <div className="flex items-center mb-2">
+                    <Heart className="mr-2 h-4 w-4 text-red-600" />
+                    <span className="font-semibold text-red-700">Relationship Status Analysis:</span>
+                  </div>
+                  <p data-testid="roast-status" className="text-red-800">{results.personalRoasts.status}</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Quiz Answers Roasts */}
+            <div className="mb-8">
+              <h3 className="text-xl font-bold text-red-700 mb-4 flex items-center">
+                <Heart className="mr-2 h-5 w-5" />
+                Compatibility Answers Analysis
+              </h3>
+              
+              <div className="space-y-4">
+                <div className="bg-orange-50 border-l-4 border-orange-500 p-4 rounded-r-lg">
+                  <div className="flex items-center mb-2">
+                    <Heart className="mr-2 h-4 w-4 text-orange-600" />
+                    <span className="font-semibold text-orange-700">First Date Preference:</span>
+                  </div>
+                  <p data-testid="roast-first-date" className="text-orange-800">{results.answerRoasts.first_date}</p>
+                </div>
+                
+                <div className="bg-orange-50 border-l-4 border-orange-500 p-4 rounded-r-lg">
+                  <div className="flex items-center mb-2">
+                    <Heart className="mr-2 h-4 w-4 text-orange-600" />
+                    <span className="font-semibold text-orange-700">Love Language:</span>
+                  </div>
+                  <p data-testid="roast-love-language" className="text-orange-800">{results.answerRoasts.love_language}</p>
+                </div>
+                
+                <div className="bg-orange-50 border-l-4 border-orange-500 p-4 rounded-r-lg">
+                  <div className="flex items-center mb-2">
+                    <Heart className="mr-2 h-4 w-4 text-orange-600" />
+                    <span className="font-semibold text-orange-700">Deal Breaker:</span>
+                  </div>
+                  <p data-testid="roast-deal-breaker" className="text-orange-800">{results.answerRoasts.deal_breaker}</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Final Roast */}
+            <div className="mb-8">
+              <h3 className="text-xl font-bold text-red-700 mb-4 flex items-center">
+                <Flame className="mr-2 h-5 w-5" />
+                Final Compatibility Verdict
+              </h3>
+              <div className="bg-gradient-to-r from-red-100 to-orange-100 border-2 border-red-500 p-6 rounded-lg">
+                <p data-testid="text-final-roast" className="text-lg text-red-800 font-bold leading-relaxed">
+                  {results.finalRoast}
+                </p>
+              </div>
             </div>
 
             {/* Fake Compatibility Score */}
