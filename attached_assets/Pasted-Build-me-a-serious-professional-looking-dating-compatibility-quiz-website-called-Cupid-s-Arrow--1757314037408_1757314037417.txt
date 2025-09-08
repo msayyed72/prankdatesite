@@ -1,0 +1,99 @@
+Build me a serious, professional-looking dating compatibility quiz website called Cupid’s Arrow ❤️ (or TrueMatch 💘).
+
+⚡ The website must look 100% genuine:
+
+Clean UI (soft colors, pastel theme, startup vibe).
+
+Modern fonts, animations, responsive design.
+
+Users should fully believe it’s a professional matchmaking test.
+
+⚡ The prank/roast must only be revealed at the results page.
+
+🔹 1. Data Collection (Looks Genuine, Feels Real)
+
+Ask the user for:
+
+Full Name (text input)
+
+Age (number input)
+
+Gender (Male/Female/Other)
+
+City + State (text input)
+
+Relationship status (Single / In a relationship / Married)
+
+Then normal compatibility quiz questions (ideal date, love language, deal-breaker, etc.).
+
+✅ All fields should look professional, serious (like shaadi.com form).
+✅ Form should have smooth transitions, progress bar.
+✅ Store data (Name, Age, Gender, City, State, Answers, Timestamp).
+
+🔹 2. Roast Logic (Every Answer = Custom Roast)
+
+Every answer they select must trigger a funny roast stored in backend logic.
+
+On the results page:
+
+Show fake loading: “Analyzing compatibility factors…”
+
+Then reveal ALL their answers with a roast for each (so it feels extra personal).
+
+Example Roasts:
+
+If Name = Rahul
+👉 “Rahul naam rakh ke aaya aur soch raha hai ladkiyan line lagayengi? Bhai yeh 2002 ka Bollywood nahi hai.”
+
+If City = Lucknow
+👉 “Lucknow se ho? Bhai tumhaari tehzeeb to mast hai, par tumhari dating life bilkul zero hai.”
+
+Single (Default)
+👉 “Ha bete, padhai hi nahi rahi aur ladki ghumayega? Agar kitab pe focus karta toh aaj overthinking na karta.”
+
+In Relationship (Default)
+👉 “Kyu bhai, wo dene se mana kar di kya?”
+
+Married (Default)
+👉 “Ek ko toh sambhal nahi pa raha aur ab dusri chahiye? Kitna bada rand hai bhai tu.”
+
+If Deal-breaker = Lies
+👉 “Bhai tumhe jhooth pasand nahi, lekin tum khud apne height/weight me jhooth bol ke aaye ho.”
+
+If Love Language = Memes
+👉 “Tumhara love language memes hai? Matlab tumhara rishta bhi forward messages pe hi tikka hai.”
+
+If Ideal Date = Gym
+👉 “Gym date? Bhai dumbbells uthwao ya pyaar uthwaoge?”
+
+🔹 3. Backend
+
+Collect all responses + roast them.
+
+Save to JSON / Google Sheets / Netlify Forms.
+
+Track: Name, City, State, Age, Gender, Quiz answers, Relationship status, Timestamp.
+
+Admin-only dashboard → export CSV/JSON.
+
+🔹 4. Results Page (Prank Reveal)
+
+Show their data + answers.
+
+For each answer → display a funny roast line next to it.
+
+End with a final roast depending on relationship status (Single / Married / In Relationship).
+
+Example final screen:
+
+👤 Name: Rahul → “Rahul naam rakh ke lag raha hai Shah Rukh ban jaayega?”
+📍 City: Lucknow → “Lucknow ki tehzeeb se zyada tumhari dating life dead hai.”
+💔 Status: Single → “Beta, abhi bas overthinking teri life ka soulmate hai.”
+
+🔹 5. Deployment
+
+Must run on Netlify.
+
+Backend via Netlify Functions / Google Sheets API.
+
+Code must include comments for editing roast lines.

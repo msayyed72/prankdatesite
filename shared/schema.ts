@@ -1,16 +1,36 @@
 import { z } from "zod";
 
 export const quizResponseSchema = z.object({
+  // Personal Information
+  full_name: z.string().min(1, "Name is required"),
+  age: z.number().min(13).max(99),
   gender: z.enum(['Male', 'Female', 'Other']),
-  age: z.enum(['Under 18', '18-25', '26-30', '31-35', '36+']),
+  city: z.string().min(1, "City is required"),
+  state: z.string().min(1, "State is required"),
+  relationship_status: z.enum(['Single', 'In a relationship', 'Married']),
+  
+  // Quiz Questions
   first_date: z.enum(['Coffee & Deep Conversation', 'Movie & Dinner', 'Adventure Activity', 'Home Cooking Together', 'Just Netflix & Chill']),
   love_language: z.enum(['Words of Affirmation', 'Acts of Service', 'Receiving Gifts', 'Quality Time', 'Physical Touch']),
   deal_breaker: z.enum(['Bad Hygiene', 'Constant Phone Usage', 'Rude to Service Staff', 'No Sense of Humor', 'Different Life Goals']),
-  relationship_status: z.enum(['Single', 'In a relationship', 'Married'])
+  
+  // Timestamp
+  timestamp: z.string().optional()
 });
 
 export const roastResponseSchema = z.object({
-  roast: z.string(),
+  personalRoasts: z.object({
+    name: z.string(),
+    location: z.string(),
+    age: z.string(),
+    status: z.string()
+  }),
+  answerRoasts: z.object({
+    first_date: z.string(),
+    love_language: z.string(),
+    deal_breaker: z.string()
+  }),
+  finalRoast: z.string(),
   scores: z.object({
     romance: z.number(),
     lifeSkills: z.number(),
